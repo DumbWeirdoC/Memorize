@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>یادآرا | دفتر یادگیری</title>
+  <script src="/i18n.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body class="selecting-profile">
+  <aside class="sidebar">
+    <a class="brand" href="#" data-action="home"><span class="brand-mark" aria-hidden="true">✳</span><span><span data-copy>یادآرا</span><small data-copy>دفتر یادگیری</small></span></a>
+    <nav aria-label="منوی اصلی" data-copy-aria>
+      <button class="nav-button" data-action="home"><span aria-hidden="true">▤</span><span data-copy>کتابخانه</span></button>
+      <button class="nav-button" data-action="setup"><span aria-hidden="true">◈</span><span data-copy>آزمون یادگیری</span></button>
+      <button class="nav-button" data-action="periodic"><span aria-hidden="true">▦</span><span data-copy>جدول تناوبی</span></button>
+      <button class="nav-button" data-action="history"><span aria-hidden="true">◷</span><span data-copy>تاریخچه</span></button>
+    </nav>
+    <div class="side-heading"><span data-copy>درس‌ها</span><button class="icon-button" data-action="new-subject" aria-label="افزودن درس" data-copy-aria>＋</button></div>
+    <div id="side-subjects"></div>
+    <div class="device"><i></i><span data-copy>ذخیره روی این دستگاه</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <span id="breadcrumb" data-copy>کتابخانه</span>
+      <div class="actions profile-actions">
+        <button class="button secondary" data-action="new-subject" data-copy>＋ افزودن درس</button>
+        <button class="button secondary" id="profile-name" data-action="rename-profile"></button>
+        <button class="button secondary" data-action="backup" data-copy>پشتیبان پروفایل</button>
+        <button class="button secondary" data-action="logout" data-copy>خروج از پروفایل</button>
+      </div>
+      <div class="preferences">
+        <label><span data-copy>ظاهر</span><select id="theme-select">
+          <option value="light" data-copy>روشن</option><option value="dark" data-copy>تیره</option>
+        </select></label>
+        <label><span data-copy>زبان</span><select id="language-select">
+          <option value="fa" lang="fa">فارسی</option><option value="en" lang="en">English</option>
+        </select></label>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><p data-copy>در حال باز کردن کتابخانه…</p></main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="dialog-form">
+      <div class="dialog-header"><h2 id="dialog-title"></h2><button type="button" class="icon-button" data-action="close" aria-label="بستن" data-copy-aria>×</button></div>
+      <div id="fields"></div>
+      <p class="error" id="dialog-error" role="alert"></p>
+      <button class="button primary" id="dialog-save" data-copy>ذخیره</button>
+    </form>
+  </dialog>
+  <footer class="signature"><a href="https://github.com/DumbWeirdoC" target="_blank" rel="noopener noreferrer"
+    aria-label="گیت‌هاب آریو، DumbWeirdoC" data-copy-aria><bdi>© DumbWeirdoC</bdi><span>GitHub ↗</span></a></footer>
+  <p id="toast" role="status"></p>
+</body>
+</html>
